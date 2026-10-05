@@ -57,7 +57,9 @@ if (respostaDoUsario === 5) {
 
 if (respostaDoUsario === 6) {
     const hoje = new Date()
-    const dataNascimento = new Date(prompt("Digite sua data de Nascimento: "))
+    const [dia, mes, ano] = prompt("Digite sua data de Nascimento: ").split("/")
+    const dataNascimento = new Date(ano, mes - 1, dia);
+    console.log(dataNascimento.toLocaleDateString("pt-BR"));
 
     let idade = hoje.getFullYear() - dataNascimento.getFullYear()
 
@@ -77,6 +79,7 @@ if (respostaDoUsario === 6) {
             idade--;
         }
     }
+
     if (idade < 18) {
         console.log("Menor de Idade")
     } else {
