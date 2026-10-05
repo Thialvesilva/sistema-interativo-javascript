@@ -56,8 +56,8 @@ if (respostaDoUsario === 5) {
 }
 
 if (respostaDoUsario === 6) {
-    const dataNascimento = new Date(prompt("Digite sua data de Nascimento: "))
     const hoje = new Date()
+    const dataNascimento = new Date(prompt("Digite sua data de Nascimento: "))
 
     let idade = hoje.getFullYear() - dataNascimento.getFullYear()
 
@@ -66,6 +66,9 @@ if (respostaDoUsario === 6) {
 
     let diaAtual = hoje.getDate()
     let diaNascimento = dataNascimento.getDate()
+
+    let meses = hoje.getMonth() - dataNascimento.getMonth()
+    let dias = hoje.getDate() - dataNascimento.getDate()
 
     if (mesAtual < mesNascimento) {
         idade--;
@@ -80,7 +83,7 @@ if (respostaDoUsario === 6) {
         console.log("Maior de Idade")
     }
 
-    console.log(`sua idade é ${idade} anos`)
+    console.log(`Você tem ${idade} anos, ${meses} meses e ${dias} dias`)
 }
 
 
