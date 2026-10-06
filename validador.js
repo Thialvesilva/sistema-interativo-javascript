@@ -54,39 +54,58 @@ if (respostaDoUsario === 5) {
     }
     console.log(`seu imc é de: ${IMC}`)
 }
+async function verificar() {
+    if (respostaDoUsario === 6) {
+        const hoje = new Date()
+        const dataDigitada = prompt("Digite sua data de Nascimento: ")
+        const [dia, mes, ano] = dataDigitada.split("/")
+        const dataNascimento = new Date(ano, mes - 1, dia);
+        console.log(dataNascimento.toLocaleDateString("pt-BR"));
 
-if (respostaDoUsario === 6) {
-    const hoje = new Date()
-    const [dia, mes, ano] = prompt("Digite sua data de Nascimento: ").split("/")
-    const dataNascimento = new Date(ano, mes - 1, dia);
-    console.log(dataNascimento.toLocaleDateString("pt-BR"));
+        let idade = hoje.getFullYear() - dataNascimento.getFullYear()
 
-    let idade = hoje.getFullYear() - dataNascimento.getFullYear()
+        let mesAtual = hoje.getMonth() + 1;
+        let mesNascimento = dataNascimento.getMonth() + 1;
 
-    let mesAtual = hoje.getMonth() + 1;
-    let mesNascimento = dataNascimento.getMonth() + 1;
+        let diaAtual = hoje.getDate()
+        let diaNascimento = dataNascimento.getDate()
 
-    let diaAtual = hoje.getDate()
-    let diaNascimento = dataNascimento.getDate()
+        let meses = hoje.getMonth() - dataNascimento.getMonth()
+        let dias = hoje.getDate() - dataNascimento.getDate()
 
-    let meses = hoje.getMonth() - dataNascimento.getMonth()
-    let dias = hoje.getDate() - dataNascimento.getDate()
+        const verificarIdade = new Promise((resolve, reject) => {
+            if (
+                Number(dia) === dataNascimento.getDate() &&
+                Number(mes) === dataNascimento.getMonth() + 1 &&
+                Number(ano) === dataNascimento.getFullYear()
+            ) {
+                resolve("Sucesso");
+            } else {
+                reject("Erro: Por favor, insira uma data de nascimento válida");
+                return
+            }
+        });
+        try {
+            const resultado = await verificarIdade
+            console.log(resultado)
+            if (mesAtual < mesNascimento) {
+                idade--;
+            } else if (mesAtual === mesNascimento) {
+                if (diaAtual < diaNascimento) {
+                    idade--;
+                }
+            }
 
-    if (mesAtual < mesNascimento) {
-        idade--;
-    } else if (mesAtual === mesNascimento) {
-        if (diaAtual < diaNascimento) {
-            idade--;
+            if (idade < 18) {
+                console.log("Menor de Idade")
+            } else {
+                console.log("Maior de Idade")
+            }
+
+            console.log(`Você tem ${idade} anos, ${meses} meses e ${dias} dias`)
+        } catch (erro) {
+            console.log(erro)
         }
     }
-
-    if (idade < 18) {
-        console.log("Menor de Idade")
-    } else {
-        console.log("Maior de Idade")
-    }
-
-    console.log(`Você tem ${idade} anos, ${meses} meses e ${dias} dias`)
 }
-
-
+verificar()
