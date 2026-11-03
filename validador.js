@@ -2,6 +2,7 @@ const prompt = require("prompt-sync")();
 //saldo
 let saldo = 450
 
+
 function consultarSaldo() {
     console.log(`Saldo: ${saldo} reais`)
 }

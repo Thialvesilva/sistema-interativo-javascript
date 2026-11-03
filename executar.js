@@ -1,6 +1,8 @@
 const prompt = require("prompt-sync")();
 
 console.log("Bem vindo ao banco do Thiago");
+console.log()
+let resp = prompt("Digite seu nome para continuarmos: ")
 
 console.log("1 - Consultar saldo");
 console.log("2 - Depositar");
