@@ -2,12 +2,14 @@ const prompt = require("prompt-sync")();
 
 console.log("Bem vindo ao banco do Thiago");
 
-console.log("Se você deseja visualizar seu Saldo digite: 1");
-console.log("Se você deseja fazer um deposito digite: 2");
-console.log("Se você deseja efetuar um saque digite: 3");
-console.log("Encerrar Digite: 4");
-console.log("Se você deseja descobrir seu IMC Digite: 5");
-console.log("Se deseja visualizar sua idade digite: 6");
+console.log("1 - Consultar saldo");
+console.log("2 - Depositar");
+console.log("3 - Sacar");
+console.log("4 - Encerrar");
+console.log("5 - Calcular IMC");
+console.log("6 - Consultar idade");
+
+console.log();
 
 let respostaDoUsario = Number(prompt("Escolha um numero: "));
 

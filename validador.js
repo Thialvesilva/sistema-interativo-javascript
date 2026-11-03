@@ -8,8 +8,11 @@ function consultarSaldo() {
 
 function deposito() {
     let valor = Number(prompt("Qual o valor que deseja depositar: "))
-
-    console.log(saldo + valor)
+    if(valor <= 0 ){
+        console.log("valor de deposito inválido")
+    } else {
+        console.log('Depósito realizado!', saldo + valor);
+    }
 }
 
 function saque() {
