@@ -24,8 +24,6 @@ async function conectarAoBanco() {
     )
   `);
 
-    await db.run("DELETE FROM conta WHERE usuario_id = 4");
-    
   return db;
 }
 

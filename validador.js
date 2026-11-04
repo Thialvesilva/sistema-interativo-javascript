@@ -76,58 +76,60 @@ function calcularIMC() {
 }
 
 //Calular Idade
-function CalcularIdade() {
+async function CalcularIdade(db, usuarioId) {
   const hoje = new Date();
 
-  const dataDigitada = prompt("Digite sua data de Nascimento: ");
-  const [dia, mes, ano] = dataDigitada.split("/");
+  const usuario = await db.get(
+    "SELECT idade FROM usuarios WHERE id = ?",
+    [usuarioId]
+  );
+
+  let dia, mes, ano;
+
+  if (usuario.idade) {
+    // já tem salva (formato aaaa-mm-dd)
+    [ano, mes, dia] = usuario.idade.split("-");
+  } else {
+    // primeira vez: pede e valida
+    const dataDigitada = prompt("Digite sua data de Nascimento (dd/mm/aaaa): ");
+    [dia, mes, ano] = dataDigitada.split("/");
+
+    const teste = new Date(ano, mes - 1, dia);
+    const valida =
+      Number(dia) === teste.getDate() &&
+      Number(mes) === teste.getMonth() + 1 &&
+      Number(ano) === teste.getFullYear();
+
+    if (!valida) {
+      console.log("Erro: Por favor insira uma data válida");
+      return;
+    }
+
+    await db.run("UPDATE usuarios SET idade = ? WHERE id = ?", [
+      `${ano}-${mes.padStart(2, "0")}-${dia.padStart(2, "0")}`,
+      usuarioId,
+    ]);
+  }
 
   const dataNascimento = new Date(ano, mes - 1, dia);
   console.log(dataNascimento.toLocaleDateString("pt-BR"));
 
-  if (
-    Number(dia) === dataNascimento.getDate() &&
-    Number(mes) === dataNascimento.getMonth() + 1 &&
-    Number(ano) === dataNascimento.getFullYear()
-  ) {
-    let idade = hoje.getFullYear() - dataNascimento.getFullYear();
+  let idade = hoje.getFullYear() - dataNascimento.getFullYear();
+  let meses = hoje.getMonth() - dataNascimento.getMonth();
+  let dias = hoje.getDate() - dataNascimento.getDate();
 
-    let mesAtual = hoje.getMonth() + 1;
-    let mesNascimento = dataNascimento.getMonth() + 1;
-
-    let diaAtual = hoje.getDate();
-    let diaNascimento = dataNascimento.getDate();
-
-    let meses = hoje.getMonth() - dataNascimento.getMonth();
-    let dias = hoje.getDate() - dataNascimento.getDate();
-
-    if (diaAtual < diaNascimento) {
-      meses--;
-      dias += 30;
-    }
-
-    if (meses < 0) {
-      meses += 12;
-    }
-
-    if (mesAtual < mesNascimento) {
-      idade--;
-    } else if (mesAtual === mesNascimento) {
-      if (diaAtual < diaNascimento) {
-        idade--;
-      }
-    }
-
-    if (idade < 18) {
-      console.log("Menor de Idade");
-    } else {
-      console.log("Maior de Idade");
-    }
-
-    console.log(`Você tem ${idade} anos, ${meses} meses e ${dias} dias`);
-  } else {
-    console.log("Erro: Por favor insira uma data válida");
+  if (dias < 0) {
+    meses--;
+    dias += 30;
   }
+
+  if (meses < 0) {
+    meses += 12;
+    idade--;
+  }
+
+  console.log(idade < 18 ? "Menor de Idade" : "Maior de Idade");
+  console.log(`Você tem ${idade} anos, ${meses} meses e ${dias} dias`);
 }
 
 module.exports = {
